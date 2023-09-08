@@ -16,7 +16,7 @@ this section of the /dls_sw/profile script fails
     if [[ -f "/etc/profile.d/modules.sh" ]]; then
     # If the module alias is not declared, declare it.
 
-# build fo container
+# build of container image
 
 The centos mirrors are empty and no update is possible
 
