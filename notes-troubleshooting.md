@@ -20,11 +20,13 @@ this section of the /dls_sw/profile script fails
       OS_VERSION=$(/bin/sed 's/^[^1-9]*\([0-9]*\).*$/\1/'  /etc/redhat-release)
     fi
 
-if (( $OS_VERSION >= 7 )) ; then
-  epics_version=${DLS_EPICS_RELEASE:-R3.14.12.7}
-elif (( $OS_VERSION >= 6 )) ; then
-  epics_version=${DLS_EPICS_RELEASE:-R3.14.12.3}
-else
-  { echo "######## WARNING: Using unsupported OS version: ${OS_VERSION}" 1>&2 ; }
-  epics_version=${DLS_EPICS_RELEASE:-R3.14.11}
-fi
+    if (( $OS_VERSION >= 7 )) ; then
+      epics_version=${DLS_EPICS_RELEASE:-R3.14.12.7}
+    elif (( $OS_VERSION >= 6 )) ; then
+      epics_version=${DLS_EPICS_RELEASE:-R3.14.12.3}
+    else
+      { echo "######## WARNING: Using unsupported OS version: ${OS_VERSION}" 1>&2 ; }
+      epics_version=${DLS_EPICS_RELEASE:-R3.14.11}
+    fi
+
+This is because the release file in the container is called centos-release, not redhat-release
